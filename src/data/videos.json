@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T04:21:21.613Z",
+  "fetchedAt": "2026-12-05T12:00:22.989Z",
   "queries": [
     "記号創発システム論",
     "Collective Predictive Coding",
@@ -8,6 +8,18 @@
     "CPC仮説"
   ],
   "items": [
+    {
+      "videoId": "_Kb9rKpF2OU",
+      "title": "#16 アテンションが“世界”をつくる ～『アテンション資本論』をめぐって～（ゲスト：谷島貫太さん）｜記号創発クロストーク",
+      "description": "知能や「意味」を巡る新たな学問として「記号創発システム論」を提唱する谷口忠大が、各分野の第一人者と語り合う連続対談 ...",
+      "channelTitle": "TANICHU NEVER KNOWS (Tadahiro Taniguchi)",
+      "channelId": "UCqDrijAYiRnC_RwbanZk6Jg",
+      "publishedAt": "2026-12-05T09:11:37Z",
+      "thumbnail": "https://i.ytimg.com/vi/_Kb9rKpF2OU/mqdefault.jpg",
+      "matchedQueries": [
+        "記号創発システム論"
+      ]
+    },
     {
       "videoId": "lUcdTcnT7f0",
       "title": "意識ラジオ｜谷口忠大さん（AI・記号創発ロボティクス）× 土谷尚嗣 ― 『僕とアリスの夏物語』とクオリア：AIに意識は宿るか？",
@@ -118,18 +130,6 @@
       "thumbnail": "https://i.ytimg.com/vi/WBYbkx2Ifxs/mqdefault.jpg",
       "matchedQueries": [
         "Collective Predictive Coding"
-      ]
-    },
-    {
-      "videoId": "ypBD3nc2j78",
-      "title": "対談バトル！ アテンション・エコノミー時代の科学コミュニケーションとは？【丸山隆一 vs スズキ】",
-      "description": "アテンション・エコノミー時代のいま、そして、これからの科学コミュニケーションはどうあるべきか、メタサイエンス ...",
-      "channelTitle": "TANICHU NEVER KNOWS (Tadahiro Taniguchi)",
-      "channelId": "UCqDrijAYiRnC_RwbanZk6Jg",
-      "publishedAt": "2026-05-29T09:00:27Z",
-      "thumbnail": "https://i.ytimg.com/vi/ypBD3nc2j78/mqdefault.jpg",
-      "matchedQueries": [
-        "集合的予測符号化"
       ]
     }
   ]
