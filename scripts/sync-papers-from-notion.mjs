@@ -18,6 +18,7 @@
  */
 
 import { Client } from '@notionhq/client';
+import { VALID_SCHOOLS as SCHOOL_LIST, inferSchools } from './schools.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, readdir, writeFile, unlink, readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -56,17 +57,8 @@ if (!NOTION_TOKEN || !NOTION_DB_ID) {
 
 const notion = new Client({ auth: NOTION_TOKEN });
 
-// Must match SCHOOLS enum in src/content/config.ts
-const VALID_SCHOOLS = new Set([
-  'Symbol Emergence',
-  'Active Inference',
-  'MHNG',
-  'Emergent Communication',
-  'Predictive Coding',
-  'CPC-MS',
-  'World Model',
-  'Multi-agent',
-]);
+// Must match SCHOOLS enum in src/content/config.ts (see scripts/schools.mjs)
+const VALID_SCHOOLS = new Set(SCHOOL_LIST);
 
 // ---------- helpers ----------
 
@@ -176,8 +168,17 @@ async function fetchApprovedPapers() {
       if (!title) continue;
 
       const schoolsRaw = plain(p.Schools) || [];
-      const schools = (Array.isArray(schoolsRaw) ? schoolsRaw : [schoolsRaw])
+      let schools = (Array.isArray(schoolsRaw) ? schoolsRaw : [schoolsRaw])
         .filter((s) => VALID_SCHOOLS.has(s));
+      if (schools.length === 0) {
+        // Rows imported by fetch-arxiv.mjs used to have no Schools, so
+        // approving them in Notion was not enough to publish them. Fall back
+        // to inferring Schools from the title/abstract.
+        schools = inferSchools(title, plain(p['Abstract (EN)']));
+        if (schools.length > 0) {
+          console.log(`  ? "${title}" — Schools empty in Notion, inferred: ${schools.join(', ')}`);
+        }
+      }
       if (schools.length === 0) {
         console.warn(`  ! skipping "${title}" — no valid Schools (set at least one of: ${[...VALID_SCHOOLS].join(', ')})`);
         continue;

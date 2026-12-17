@@ -27,6 +27,7 @@ import {
   LOOKBACK_DAYS,
   MAX_RESULTS_PER_QUERY,
 } from './arxiv-queries.mjs';
+import { inferSchools } from './schools.mjs';
 
 // --- minimal .env loader (mirrors scripts/fetch-youtube.mjs) ---
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -218,6 +219,12 @@ async function createNotionPage(entry) {
     'Date Added': { date: { start: new Date().toISOString().slice(0, 10) } },
   };
   if (year) properties.Year = { number: year };
+  // Pre-fill Schools so that approving the row in Notion is enough for
+  // sync-papers-from-notion.mjs to publish it (it requires >= 1 School).
+  const schools = inferSchools(entry.title, entry.summary);
+  if (schools.length) {
+    properties.Schools = { multi_select: schools.map((name) => ({ name })) };
+  }
   if (entry.categories?.length) {
     properties.Categories = {
       multi_select: entry.categories.slice(0, 20).map((c) => ({ name: c })),

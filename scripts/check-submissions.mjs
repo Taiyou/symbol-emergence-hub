@@ -338,8 +338,31 @@ async function processKind(kind) {
 }
 
 async function main() {
-  await processKind('lab');
-  await processKind('event');
+  // Process each kind independently so that one misconfigured database
+  // (e.g. not shared with the Notion integration) doesn't block the other.
+  const failed = [];
+  for (const kind of ['lab', 'event']) {
+    try {
+      await processKind(kind);
+    } catch (err) {
+      failed.push(kind);
+      console.error(`[check] ${kind}: FAILED — ${err.message}`);
+      if (err?.code === 'object_not_found') {
+        console.error(
+          `[check] ${kind}: hint — open the ${kind === 'lab' ? 'Lab' : 'Event'} Submissions database in Notion, ` +
+            '"..." → Connections → add the integration used by NOTION_TOKEN, ' +
+            `and check that the ${kind === 'lab' ? 'NOTION_LABS_DB_ID' : 'NOTION_EVENTS_DB_ID'} secret is the right ID.`,
+        );
+      }
+    }
+  }
+  if (!anthropic) {
+    console.warn('[check] ANTHROPIC_API_KEY is not set — rule-passing submissions stay "pending" (no AI review).');
+  }
+  if (failed.length) {
+    console.error(`[check] done with errors (${failed.join(', ')}).`);
+    process.exit(1);
+  }
   console.log('[check] done.');
 }
 
